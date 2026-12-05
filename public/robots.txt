@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ghost-beam.vercel.app/sitemap.xml
