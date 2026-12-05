@@ -20,12 +20,6 @@
 
 </div>
 
-<div align="center">
-
-![GhostBeam Preview](./public/preview.png)
-
-</div>
-
 ## Why GhostBeam?
 
 Move things between your devices without routing file contents through an application server. Pair with a short room code, invite link, or QR code, then beam directly over WebRTC.
@@ -46,6 +40,8 @@ Move things between your devices without routing file contents through an applic
 Requirements: Node.js and npm.
 
 ```bash
+git clone https://github.com/GOLDENKNIGHTS123/GhostBeam.git
+cd GhostBeam
 npm install && npm run dev
 ```
 
