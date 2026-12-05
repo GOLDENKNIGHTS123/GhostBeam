@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root{font-family:Inter,sans-serif;color:#0f172a;background:#fafafa;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-weight:400;--indigo:#4f46e5;--slate:#64748b;--line:#e2e8f0;--mono:'JetBrains Mono',monospace;--display:'Plus Jakarta Sans',sans-serif;color-scheme:light}
+html.dark{color-scheme:dark;background:#09090b}html.dark body{background:#09090b;color:#f4f4f5}
+*{box-sizing:border-box}html{min-width:320px;scroll-behavior:smooth}body{margin:0;min-width:320px;min-height:100vh;background:#fafafa}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible,.drop-zone:focus-visible{outline:3px solid #818cf8;outline-offset:3px}::selection{background:#c7d2fe;color:#1e1b4b}
+
+/* Theme-only transitions: animate paint properties, never layout or transforms. */
+html,body,.app-shell,.app-shell *{
+  transition-property:background-color,border-color,color,box-shadow;
+  transition-duration:300ms,300ms,200ms,300ms;
+  transition-timing-function:cubic-bezier(.4,0,.2,1),cubic-bezier(.4,0,.2,1),ease,ease;
+}
+/* Keep streaming indicators responsive while the surrounding surfaces cross-fade. */
+.queue-overall span,.transfer-progress,.transfer-progress span,.progress-fill,.progress-bar-fill{transition:width 160ms linear,transform 160ms linear!important}
+canvas{transition:none!important}
+.theme-icon-slot{position:relative;display:block;width:18px;height:18px}
+.theme-icon{position:absolute;inset:0;transform:rotate(90deg) scale(0);opacity:0;transition:transform 300ms cubic-bezier(.4,0,.2,1),opacity 180ms ease;will-change:transform,opacity}
+.theme-icon.is-visible{transform:rotate(0deg) scale(1);opacity:1}
+@media(prefers-reduced-motion:reduce){.theme-icon{transition:none}}
+
+/* Reveal the incoming theme from the exact point where the toggle was clicked. */
+::view-transition-old(root),
+::view-transition-new(root){
+  animation:none;
+  mix-blend-mode:normal;
+}
+::view-transition-new(root){
+  animation:theme-circular-reveal 400ms cubic-bezier(.22,1,.36,1) both;
+  will-change:clip-path;
+}
+@keyframes theme-circular-reveal{
+  from{clip-path:circle(0px at var(--theme-wipe-x,50vw) var(--theme-wipe-y,50vh))}
+  to{clip-path:circle(var(--theme-wipe-radius,150vmax) at var(--theme-wipe-x,50vw) var(--theme-wipe-y,50vh))}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation-duration:.01ms}}
