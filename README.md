@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./public/Logo.png" alt="GhostBeam Logo" width="128" />
+
 # GhostBeam
 
 **Universal browser-to-browser AirDrop—beam any file, folder, or clipboard snippet peer-to-peer with zero servers, zero file caps, and optional AES-256 PIN encryption.**
@@ -14,13 +16,13 @@
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
 </p>
 
-<h3><a href="https://ghostbeam.vercel.app">🚀 LIVE DEMO</a></h3>
+<h3><a href="https://ghost-beam.vercel.app/">🚀 LIVE DEMO</a></h3>
 
 </div>
 
 <div align="center">
 
-![GhostBeam Preview](./public/preview.jpg)
+![GhostBeam Preview](./public/preview.png)
 
 </div>
 
